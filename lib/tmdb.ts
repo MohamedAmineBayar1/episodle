@@ -1,9 +1,7 @@
 const getApiKey = () => {
     const key = process.env.TMDB_API_KEY;
     if (!key) {
-        console.warn("DEBUG: TMDB_API_KEY is undefined in process.env");
-    } else {
-        console.log("DEBUG: TMDB_API_KEY is present (length: " + key.length + ")");
+        throw new Error('TMDB_API_KEY is not set. Copy .env.example to .env.local and add your key.');
     }
     return key;
 };
@@ -11,7 +9,7 @@ const BASE_URL = 'https://api.themoviedb.org/3';
 
 async function fetchFromTMDB(endpoint: string, params: Record<string, string> = {}) {
     const url = new URL(`${BASE_URL}${endpoint}`);
-    url.searchParams.append('api_key', getApiKey() || '');
+    url.searchParams.append('api_key', getApiKey());
     url.searchParams.append('language', 'en-US');
 
     Object.keys(params).forEach(key => url.searchParams.append(key, params[key]));
@@ -41,11 +39,14 @@ export async function searchShows(query: string) {
     if (!query) return { results: [] };
     // Disable caching for search so it's fresh
     const url = new URL(`${BASE_URL}/search/tv`);
-    url.searchParams.append('api_key', getApiKey() || '');
+    url.searchParams.append('api_key', getApiKey());
     url.searchParams.append('query', query);
     url.searchParams.append('language', 'en-US');
 
     const response = await fetch(url.toString());
+    if (!response.ok) {
+        throw new Error(`TMDb API Error: ${response.statusText}`);
+    }
     return response.json();
 }
 

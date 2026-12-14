@@ -1,5 +1,5 @@
 import { loadEnvConfig } from '@next/env';
-import { getDailyPuzzle } from './lib/gameLogic';
+import { getDailyPuzzle } from '../lib/gameLogic';
 
 const projectDir = process.cwd();
 loadEnvConfig(projectDir);
