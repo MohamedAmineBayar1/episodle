@@ -39,8 +39,8 @@ export async function GET(request: Request) {
         const puzzle = await getDailyPuzzle(manualSeed, dateStr || undefined);
         console.log("Successfully generated puzzle:", puzzle.showName);
         return NextResponse.json(puzzle);
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error("Puzzle API Error Caught:", error);
-        return NextResponse.json({ error: error.message || 'Failed to fetch puzzle' }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to fetch puzzle' }, { status: 500 });
     }
 }

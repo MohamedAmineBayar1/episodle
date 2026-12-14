@@ -7,7 +7,9 @@
     "build": "next build",
     "build:cf": "npx @opennextjs/cloudflare build && node scripts/prepare-cloudflare.js",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pool": "node --env-file=.env.local scripts/generatePool.js",
+    "test:puzzle": "npx tsx scripts/test-puzzle.ts"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.17.3",
